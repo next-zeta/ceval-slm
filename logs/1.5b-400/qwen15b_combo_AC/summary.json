@@ -1,0 +1,170 @@
+{
+  "n_samples": 400,
+  "accuracy": 0.595,
+  "correct": 238,
+  "format_valid_rate": 1.0,
+  "truncation_rate": 0.015,
+  "total_elapsed_s": 1310.467,
+  "avg_elapsed_s": 3.2762,
+  "avg_elapsed_ms": 3276.2,
+  "total_n_calls": 1200,
+  "avg_n_calls": 3.0,
+  "avg_output_tokens": 9.6,
+  "per_subject": {
+    "accountant": {
+      "n": 40,
+      "correct": 24,
+      "format_valid": 40,
+      "accuracy": 0.6,
+      "format_valid_rate": 1.0
+    },
+    "art_studies": {
+      "n": 24,
+      "correct": 13,
+      "format_valid": 24,
+      "accuracy": 0.5416666666666666,
+      "format_valid_rate": 1.0
+    },
+    "chinese_language_and_literature": {
+      "n": 22,
+      "correct": 8,
+      "format_valid": 22,
+      "accuracy": 0.36363636363636365,
+      "format_valid_rate": 1.0
+    },
+    "civil_servant": {
+      "n": 40,
+      "correct": 27,
+      "format_valid": 40,
+      "accuracy": 0.675,
+      "format_valid_rate": 1.0
+    },
+    "college_economics": {
+      "n": 40,
+      "correct": 17,
+      "format_valid": 40,
+      "accuracy": 0.425,
+      "format_valid_rate": 1.0
+    },
+    "education_science": {
+      "n": 24,
+      "correct": 18,
+      "format_valid": 24,
+      "accuracy": 0.75,
+      "format_valid_rate": 1.0
+    },
+    "high_school_history": {
+      "n": 20,
+      "correct": 14,
+      "format_valid": 20,
+      "accuracy": 0.7,
+      "format_valid_rate": 1.0
+    },
+    "law": {
+      "n": 22,
+      "correct": 8,
+      "format_valid": 22,
+      "accuracy": 0.36363636363636365,
+      "format_valid_rate": 1.0
+    },
+    "legal_professional": {
+      "n": 22,
+      "correct": 16,
+      "format_valid": 22,
+      "accuracy": 0.7272727272727273,
+      "format_valid_rate": 1.0
+    },
+    "mao_zedong_thought": {
+      "n": 22,
+      "correct": 16,
+      "format_valid": 22,
+      "accuracy": 0.7272727272727273,
+      "format_valid_rate": 1.0
+    },
+    "middle_school_history": {
+      "n": 22,
+      "correct": 19,
+      "format_valid": 22,
+      "accuracy": 0.8636363636363636,
+      "format_valid_rate": 1.0
+    },
+    "modern_chinese_history": {
+      "n": 22,
+      "correct": 18,
+      "format_valid": 22,
+      "accuracy": 0.8181818181818182,
+      "format_valid_rate": 1.0
+    },
+    "physician": {
+      "n": 40,
+      "correct": 22,
+      "format_valid": 40,
+      "accuracy": 0.55,
+      "format_valid_rate": 1.0
+    },
+    "urban_and_rural_planner": {
+      "n": 40,
+      "correct": 18,
+      "format_valid": 40,
+      "accuracy": 0.45,
+      "format_valid_rate": 1.0
+    }
+  },
+  "total_generate_api_calls": 1200,
+  "exp_id": "qwen15b_combo_AC",
+  "owner": "A",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "model_resolved_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "generation_eos_token_id": [
+    151645,
+    151643
+  ],
+  "template": "strict_fmt",
+  "template_sha1": "fcdf4330cb8b",
+  "answer_parser": "exact_option_text",
+  "fewshot_k": 0,
+  "generations_per_question": 3,
+  "do_sample": true,
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 16,
+  "batch_size": 1,
+  "seed": 42,
+  "limit": null,
+  "subset": "ceval_subset_400.json",
+  "subset_md5": "e9ea687ab11fe5954349f1c3a05c4f87",
+  "subset_subjects": [
+    "accountant",
+    "art_studies",
+    "chinese_language_and_literature",
+    "civil_servant",
+    "college_economics",
+    "education_science",
+    "high_school_history",
+    "law",
+    "legal_professional",
+    "mao_zedong_thought",
+    "middle_school_history",
+    "modern_chinese_history",
+    "physician",
+    "urban_and_rural_planner"
+  ],
+  "git_commit": "a4e03ca",
+  "config_path": "D:\\school\\SUAT\\class\\人工智能\\大作业\\ceval-slm\\.cache\\qwen15b-configs-400\\qwen15b_combo_AC.json",
+  "note": "Intel Core Ultra X7 358H / 31.5 GiB / Windows CPU FP32",
+  "started_at": "2026-12-06T14:47:16+08:00",
+  "finished_at": "2026-12-06T15:09:07+08:00",
+  "wall_clock_s": 1311.548,
+  "env": {
+    "python": "3.14.7",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "device": "cpu",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "dtype": "float32",
+    "dtype_requested": "float32",
+    "torch_num_threads": 16,
+    "torch_num_interop_threads": 16
+  }
+}
