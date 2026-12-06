@@ -7,7 +7,8 @@
 - ``base``           基线零样本模板（§4.1）：只声明"给出字母"，不禁止解释；
 - ``strict_fmt``     成员 A 的改进（§4.2）：仅加强输出契约，唯一变量；
 - ``strict_fmt_role`` 可选第三段（§4.2 加分项）：在 strict_fmt 上再加一句角色设定；
-- ``fewshot``        成员 B 的改进（§4.3）：拼入 dev 集示例，示例数量由调用方给定。
+- ``fewshot``        成员 B 的改进（§4.3）：拼入 dev 集示例，示例数量由调用方给定；
+- ``fewshot_strict`` 组合方案：strict_fmt 头部 + dev 示例，用于检验两项改进是否可叠加。
 
 所有模板共用待测题、选项和结尾。fewshot 沿用 base 的头部，只插入 dev 示例。
 """
@@ -16,7 +17,7 @@ from __future__ import annotations
 import hashlib
 from typing import Any, Dict, Iterable, Mapping, Sequence
 
-TEMPLATE_NAMES = ("base", "strict_fmt", "strict_fmt_role", "fewshot")
+TEMPLATE_NAMES = ("base", "strict_fmt", "strict_fmt_role", "fewshot", "fewshot_strict")
 
 BASE_HEADER = "请回答下面的单项选择题，给出正确选项的字母。"
 
@@ -31,13 +32,19 @@ STRICT_FMT_ROLE_HEADER = "你是一名严谨的中文学科专家。\n\n" + STRI
 
 FEWSHOT_HEADER = BASE_HEADER
 
+FEWSHOT_STRICT_HEADER = STRICT_FMT_HEADER
+
 #: 模板头部文本，用于在日志/汇总里做"同一模板"校验
 HEADERS: Dict[str, str] = {
     "base": BASE_HEADER,
     "strict_fmt": STRICT_FMT_HEADER,
     "strict_fmt_role": STRICT_FMT_ROLE_HEADER,
     "fewshot": FEWSHOT_HEADER,
+    "fewshot_strict": FEWSHOT_STRICT_HEADER,
 }
+
+#: 需要拼入 dev 示例的模板
+SHOT_TEMPLATES = ("fewshot", "fewshot_strict")
 
 #: 可被 run_eval.py 直接引用的别名
 TEMPLATES = HEADERS
@@ -82,7 +89,7 @@ def build_prompt(
     head = HEADERS[template]
     body = format_question(item)
 
-    if template == "fewshot":
+    if template in SHOT_TEMPLATES:
         blocks = [head]
         for i, shot in enumerate(shots, start=1):
             blocks.append(format_example(shot, i))

@@ -42,13 +42,13 @@ from typing import Any, Dict, Iterator, List, Mapping, Optional, Sequence, Tuple
 try:  # 作为包导入时（python -m src.run_eval）
     from .extract import ANSWER_PARSERS, extract_answer, format_valid
     from .metrics import build_summary, write_json
-    from .prompts import TEMPLATE_NAMES, build_prompt, template_signature
+    from .prompts import SHOT_TEMPLATES, TEMPLATE_NAMES, build_prompt, template_signature
     from .provenance import git_revision
 except ImportError:  # 作为脚本运行时（python src/run_eval.py）
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from extract import ANSWER_PARSERS, extract_answer, format_valid
     from metrics import build_summary, write_json
-    from prompts import TEMPLATE_NAMES, build_prompt, template_signature
+    from prompts import SHOT_TEMPLATES, TEMPLATE_NAMES, build_prompt, template_signature
     from provenance import git_revision
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -109,9 +109,9 @@ def load_config(path: Optional[str], overrides: Mapping[str, Any]) -> Dict[str, 
 
     if cfg["template"] not in TEMPLATE_NAMES:
         raise SystemExit("[错误] 未知模板 {!r}，可选 {}".format(cfg["template"], TEMPLATE_NAMES))
-    if cfg["template"] == "fewshot" and int(cfg["fewshot_k"]) <= 0:
-        raise SystemExit("[错误] fewshot 模板必须设置 fewshot_k > 0")
-    if int(cfg["fewshot_k"]) > 0 and cfg["template"] != "fewshot":
+    if cfg["template"] in SHOT_TEMPLATES and int(cfg["fewshot_k"]) <= 0:
+        raise SystemExit("[错误] {} 模板必须设置 fewshot_k > 0".format(cfg["template"]))
+    if int(cfg["fewshot_k"]) > 0 and cfg["template"] not in SHOT_TEMPLATES:
         raise SystemExit(
             "[错误] 只有 fewshot 模板会拼入示例，当前 template={!r} 但 fewshot_k={}；"
             "要么改模板，要么把 fewshot_k 设回 0".format(cfg["template"], cfg["fewshot_k"])
