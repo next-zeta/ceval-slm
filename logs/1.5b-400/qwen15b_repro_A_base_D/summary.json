@@ -1,0 +1,170 @@
+{
+  "n_samples": 400,
+  "accuracy": 0.5325,
+  "correct": 213,
+  "format_valid_rate": 0.855,
+  "truncation_rate": 0.345,
+  "total_elapsed_s": 1254.125,
+  "avg_elapsed_s": 3.1353,
+  "avg_elapsed_ms": 3135.3,
+  "total_n_calls": 400,
+  "avg_n_calls": 1.0,
+  "avg_output_tokens": 11.4,
+  "per_subject": {
+    "accountant": {
+      "n": 40,
+      "correct": 17,
+      "format_valid": 32,
+      "accuracy": 0.425,
+      "format_valid_rate": 0.8
+    },
+    "art_studies": {
+      "n": 24,
+      "correct": 13,
+      "format_valid": 19,
+      "accuracy": 0.5416666666666666,
+      "format_valid_rate": 0.7916666666666666
+    },
+    "chinese_language_and_literature": {
+      "n": 22,
+      "correct": 9,
+      "format_valid": 22,
+      "accuracy": 0.4090909090909091,
+      "format_valid_rate": 1.0
+    },
+    "civil_servant": {
+      "n": 40,
+      "correct": 14,
+      "format_valid": 23,
+      "accuracy": 0.35,
+      "format_valid_rate": 0.575
+    },
+    "college_economics": {
+      "n": 40,
+      "correct": 15,
+      "format_valid": 35,
+      "accuracy": 0.375,
+      "format_valid_rate": 0.875
+    },
+    "education_science": {
+      "n": 24,
+      "correct": 17,
+      "format_valid": 22,
+      "accuracy": 0.7083333333333334,
+      "format_valid_rate": 0.9166666666666666
+    },
+    "high_school_history": {
+      "n": 20,
+      "correct": 13,
+      "format_valid": 19,
+      "accuracy": 0.65,
+      "format_valid_rate": 0.95
+    },
+    "law": {
+      "n": 22,
+      "correct": 4,
+      "format_valid": 19,
+      "accuracy": 0.18181818181818182,
+      "format_valid_rate": 0.8636363636363636
+    },
+    "legal_professional": {
+      "n": 22,
+      "correct": 13,
+      "format_valid": 18,
+      "accuracy": 0.5909090909090909,
+      "format_valid_rate": 0.8181818181818182
+    },
+    "mao_zedong_thought": {
+      "n": 22,
+      "correct": 16,
+      "format_valid": 20,
+      "accuracy": 0.7272727272727273,
+      "format_valid_rate": 0.9090909090909091
+    },
+    "middle_school_history": {
+      "n": 22,
+      "correct": 20,
+      "format_valid": 21,
+      "accuracy": 0.9090909090909091,
+      "format_valid_rate": 0.9545454545454546
+    },
+    "modern_chinese_history": {
+      "n": 22,
+      "correct": 18,
+      "format_valid": 21,
+      "accuracy": 0.8181818181818182,
+      "format_valid_rate": 0.9545454545454546
+    },
+    "physician": {
+      "n": 40,
+      "correct": 24,
+      "format_valid": 36,
+      "accuracy": 0.6,
+      "format_valid_rate": 0.9
+    },
+    "urban_and_rural_planner": {
+      "n": 40,
+      "correct": 20,
+      "format_valid": 35,
+      "accuracy": 0.5,
+      "format_valid_rate": 0.875
+    }
+  },
+  "total_generate_api_calls": 400,
+  "exp_id": "qwen15b_repro_A_base_D",
+  "owner": "D",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "model_resolved_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "generation_eos_token_id": [
+    151645,
+    151643
+  ],
+  "template": "base",
+  "template_sha1": "ac37ddeb8367",
+  "answer_parser": "exact_option_text",
+  "fewshot_k": 0,
+  "generations_per_question": 1,
+  "do_sample": false,
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 16,
+  "batch_size": 1,
+  "seed": 42,
+  "limit": null,
+  "subset": "ceval_subset_400.json",
+  "subset_md5": "e9ea687ab11fe5954349f1c3a05c4f87",
+  "subset_subjects": [
+    "accountant",
+    "art_studies",
+    "chinese_language_and_literature",
+    "civil_servant",
+    "college_economics",
+    "education_science",
+    "high_school_history",
+    "law",
+    "legal_professional",
+    "mao_zedong_thought",
+    "middle_school_history",
+    "modern_chinese_history",
+    "physician",
+    "urban_and_rural_planner"
+  ],
+  "git_commit": "244f8d9",
+  "config_path": "C:\\Users\\lenovo\\Documents\\Codex\\2026-11-26\\new-chat\\work\\ceval-slm\\.cache\\qwen15b-configs-400\\qwen15b_repro_A_base_D.json",
+  "note": "Intel Core i7-12700H, 16 GiB RAM, CPU FP32",
+  "started_at": "2026-12-06T10:09:29+08:00",
+  "finished_at": "2026-12-06T10:30:24+08:00",
+  "wall_clock_s": 1254.85,
+  "env": {
+    "python": "3.13.5",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "device": "cpu",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "dtype": "float32",
+    "dtype_requested": "float32",
+    "torch_num_threads": 14,
+    "torch_num_interop_threads": 14
+  }
+}

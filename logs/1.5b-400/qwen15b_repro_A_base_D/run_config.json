@@ -1,0 +1,22 @@
+{
+  "owner": "D",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "answer_parser": "exact_option_text",
+  "template": "base",
+  "fewshot_k": 0,
+  "n_samples": 1,
+  "do_sample": false,
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_new_tokens": 16,
+  "batch_size": 1,
+  "seed": 42,
+  "limit": null,
+  "device": "cpu",
+  "dtype": "float32",
+  "subset": "data/ceval_subset_400.json",
+  "fewshot_pool": "data/ceval_fewshot_pool_400.json",
+  "log_dir": "logs/1.5b-400",
+  "exp_id": "qwen15b_repro_A_base_D"
+}
